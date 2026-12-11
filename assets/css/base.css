@@ -241,7 +241,7 @@ a{color:var(--c-accent-ink)}
    ========================================================================== */
 .wa-float{position:fixed;right:clamp(1rem,3vw,1.75rem);bottom:clamp(1rem,3vw,1.75rem);z-index:45;
   display:inline-flex;align-items:center;gap:.6em;background:#1EB258;color:#fff;text-decoration:none;
-  padding:.8em 1.1em;border-radius:var(--r-pill);box-shadow:var(--shadow-2);font:700 var(--fs-sm) var(--f-title)}
+  padding:.85em 1.15em;border-radius:var(--r-sm);box-shadow:var(--shadow-2);font:700 var(--fs-sm) var(--f-title)}
 .wa-float svg{width:22px;height:22px;flex:none;fill:currentColor}
 .wa-float__text{display:none}
 .wa-float:hover{background:#17A14E}
@@ -257,9 +257,17 @@ a{color:var(--c-accent-ink)}
 /* ==========================================================================
    Motion do hero (abstrato de marca). Desligado em prefers-reduced-motion.
    ========================================================================== */
-.hero__clover{transform-origin:center;animation:hero-drift 22s ease-in-out infinite alternate}
-.hero__line{stroke-dasharray:1;stroke-dashoffset:1;animation:hero-draw 1.6s var(--ease) .2s forwards}
+/* O símbolo das 4 esferas "se desenha" ao carregar e depois deriva devagar. */
+.hero__clover{transform-box:fill-box;transform-origin:center;
+  animation:hero-in 1.1s var(--ease) both, hero-drift 20s ease-in-out 1.1s infinite alternate}
+.hero__clover-lines path{stroke-dasharray:1;stroke-dashoffset:1;animation:hero-draw 2.1s var(--ease) both}
+.hero__clover-lines path:nth-child(1){animation-delay:.2s}
+.hero__clover-lines path:nth-child(2){animation-delay:.55s}
+.hero__clover-lines path:nth-child(3){animation-delay:.8s}
+.hero__clover-lines path:nth-child(4){animation-delay:1.05s}
+.hero__line{stroke-dasharray:1;stroke-dashoffset:1;animation:hero-draw 1.6s var(--ease) .3s forwards}
 .hero__dots{animation:hero-fade 2s var(--ease) forwards;opacity:0}
-@keyframes hero-drift{from{transform:translate3d(0,0,0) rotate(0deg)}to{transform:translate3d(-18px,10px,0) rotate(4deg)}}
+@keyframes hero-in{from{opacity:0;transform:scale(.82) rotate(-8deg)}to{opacity:1;transform:scale(1) rotate(0)}}
+@keyframes hero-drift{from{transform:scale(1) rotate(0) translate(0,0)}to{transform:scale(1.04) rotate(5deg) translate(-10px,6px)}}
 @keyframes hero-draw{to{stroke-dashoffset:0}}
-@keyframes hero-fade{to{opacity:.5}}
+@keyframes hero-fade{to{opacity:.55}}
