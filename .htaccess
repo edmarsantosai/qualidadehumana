@@ -1,0 +1,69 @@
+# HUMANA — qualidadehumana.com  (Apache / cPanel HostGator)
+
+Options -Indexes
+ServerSignature Off
+DirectoryIndex index.html
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # HTTPS forçado
+  RewriteCond %{HTTPS} off
+  RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+  # Sem www -> domínio raiz (canônico sem www)
+  RewriteCond %{HTTP_HOST} ^www\.(.+)$ [NC]
+  RewriteRule ^ https://%1%{REQUEST_URI} [L,R=301]
+
+  # Barra final nas páginas (sem afetar arquivos existentes)
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteCond %{REQUEST_URI} !(/$|\.[a-zA-Z0-9]{2,5})$
+  RewriteRule ^(.*)$ /$1/ [L,R=301]
+</IfModule>
+
+# ---- Mapa 301 do site WordPress antigo (equivalências reais) ----
+Redirect 301 /sipat-online                /sipat/
+Redirect 301 /palestras-para-sipat        /palestras/
+Redirect 301 /ginastica-laboral           /ginastica-laboral/
+Redirect 301 /quick-massage               /quick-massage/
+Redirect 301 /mix-terapias                /quick-massage/
+Redirect 301 /menu-de-atividades          /
+Redirect 301 /servicos-menu-completo      /
+Redirect 301 /calendario-tematico         /sipat/
+Redirect 301 /calendario-maio             /sipat/
+Redirect 301 /formulario-teste            /contato/
+Redirect 301 /orcamento-atividades-sipat  /contato/
+Redirect 301 /agencia-qualidade-humana    /sobre/
+Redirect 301 /orgaos-publicos-que-a-humana-e-credenciada-para-atendimento /empresas-atendidas/
+# PENDENTE blog: migrar os 7 posts para /blog/ antes do go-live (não redirecionar para a Home).
+
+ErrorDocument 404 /404.html
+
+# ---- Compressão ----
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css text/javascript application/javascript application/json image/svg+xml text/xml application/xml
+</IfModule>
+
+# ---- Cache (assets versionados por nome) ----
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType text/css "access plus 1 year"
+  ExpiresByType application/javascript "access plus 1 year"
+  ExpiresByType font/woff2 "access plus 1 year"
+  ExpiresByType image/avif "access plus 1 year"
+  ExpiresByType image/webp "access plus 1 year"
+  ExpiresByType image/jpeg "access plus 1 year"
+  ExpiresByType image/png "access plus 1 year"
+  ExpiresByType image/svg+xml "access plus 1 year"
+  ExpiresByType text/html "access plus 0 seconds"
+</IfModule>
+<IfModule mod_headers.c>
+  <FilesMatch "\.(css|js|woff2|avif|webp|jpg|jpeg|png|svg)$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+  Header set X-Content-Type-Options "nosniff"
+  Header set Referrer-Policy "strict-origin-when-cross-origin"
+  Header set Permissions-Policy "geolocation=(), camera=(), microphone=()"
+  Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains"
+</IfModule>

@@ -1,0 +1,255 @@
+/* ==========================================================================
+   HUMANA — base.css  (layout + componentes; carrega DEPOIS de tokens.css)
+   Camadas: layout › componentes › utilitários. Nomeação BEM leve.
+   ========================================================================== */
+
+/* ---- Skip link (acessibilidade) ---- */
+.skip{position:absolute;left:var(--s-3);top:-100px;z-index:100;background:var(--c-navy);color:#fff;
+  padding:.6em 1em;border-radius:var(--r-sm);transition:top var(--t-fast) var(--ease)}
+.skip:focus{top:var(--s-3)}
+
+img{max-width:100%;height:auto}
+a{color:var(--c-orange-ink)}
+.section__head{max-width:62ch}
+.lead{font-size:var(--fs-lg);color:var(--c-text-soft)}
+.eyebrow{display:inline-flex;align-items:center;gap:.5em;font:700 var(--fs-xs)/1 var(--f-title);
+  letter-spacing:.08em;text-transform:uppercase;color:var(--c-orange-ink);margin-bottom:var(--s-3)}
+.eyebrow::before{content:"";width:22px;height:2px;background:var(--c-orange)}
+
+/* ==========================================================================
+   HEADER / navegação
+   ========================================================================== */
+.site-header__inner{height:100%;display:flex;align-items:center;gap:var(--s-5);
+  width:min(100% - 2*var(--gutter),var(--container));margin-inline:auto}
+.brand{display:inline-flex;align-items:center;gap:.6em;text-decoration:none;color:inherit;margin-right:auto}
+.brand__mark{height:var(--logo-h-top);width:auto;flex:none;transition:height var(--t-base) var(--ease)}
+.site-header[data-state="compact"] .brand__mark{height:var(--logo-h-compact)}
+.brand__name{display:flex;flex-direction:column;line-height:1}
+.brand__name b{font:700 1.25rem/1 var(--f-title);letter-spacing:.02em}
+.brand__name span{font:500 .6875rem/1.2 var(--f-title);letter-spacing:.14em;text-transform:uppercase;opacity:.85;margin-top:.25em}
+
+.nav{display:none}
+.nav__list{display:flex;align-items:center;gap:var(--s-5);list-style:none;margin:0;padding:0}
+.nav__list a{color:inherit;text-decoration:none;font:500 var(--fs-sm) var(--f-title);padding:.4em 0;position:relative}
+.nav__list a:hover{color:var(--c-yellow)}
+.nav__list a::after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:2px;background:var(--c-yellow);
+  transform:scaleX(0);transform-origin:left;transition:transform var(--t-fast) var(--ease)}
+.nav__list a:hover::after,.nav__list a[aria-current="page"]::after{transform:scaleX(1)}
+.header-cta{display:none}
+
+/* botão de menu (mobile) */
+.menu-toggle{display:inline-flex;flex-direction:column;justify-content:center;gap:5px;width:var(--tap);height:var(--tap);
+  margin-left:auto;background:none;border:0;cursor:pointer;padding:10px}
+.menu-toggle span{display:block;height:2px;background:currentColor;border-radius:2px;transition:transform var(--t-base) var(--ease),opacity var(--t-fast)}
+.menu-toggle[aria-expanded="true"] span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.menu-toggle[aria-expanded="true"] span:nth-child(2){opacity:0}
+.menu-toggle[aria-expanded="true"] span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+
+/* painel mobile */
+.menu{position:fixed;inset:0 0 0 auto;width:min(86vw,360px);background:var(--c-navy);color:#fff;z-index:60;
+  transform:translateX(100%);transition:transform var(--t-base) var(--ease);display:flex;flex-direction:column;
+  padding:calc(var(--hdr-h-compact) + var(--s-5)) var(--gutter) var(--s-6);overflow-y:auto}
+.menu[data-open="true"]{transform:translateX(0)}
+.menu__list{list-style:none;margin:0 0 var(--s-5);padding:0;display:flex;flex-direction:column}
+.menu__list a{display:block;color:#fff;text-decoration:none;font:500 1.0625rem var(--f-title);
+  padding:.9em 0;border-bottom:1px solid rgba(255,255,255,.12)}
+.menu__list a:hover{color:var(--c-yellow)}
+.menu .btn{width:100%;margin-top:var(--s-3)}
+.scrim{position:fixed;inset:0;background:rgba(10,20,45,.5);z-index:55;opacity:0;visibility:hidden;transition:opacity var(--t-base)}
+.scrim[data-open="true"]{opacity:1;visibility:visible}
+
+@media (min-width:1024px){
+  .nav{display:block}
+  .menu-toggle{display:none}
+  .header-cta{display:inline-flex}
+}
+
+/* ==========================================================================
+   HERO — composição assimétrica de marca, fundo abstrato (SVG/CSS), sem foto
+   ========================================================================== */
+.hero{position:relative;background:var(--c-navy);color:#fff;overflow:hidden;isolation:isolate;
+  padding-block:clamp(2.5rem,6vw,5rem) clamp(3rem,7vw,6rem)}
+.hero__bg{position:absolute;inset:0;z-index:-1;width:100%;height:100%}
+.hero__inner{display:grid;gap:var(--s-6);align-items:center;
+  width:min(100% - 2*var(--gutter),var(--container));margin-inline:auto}
+.hero__stripe{display:none}
+.hero h1{color:#fff;max-width:14ch}
+.hero__sub{font-size:var(--fs-lg);color:#D9E1F0;max-width:52ch;margin-bottom:var(--s-5)}
+.hero__actions{display:flex;flex-wrap:wrap;gap:var(--s-3);margin-bottom:var(--s-6)}
+.hero__trust{display:flex;flex-wrap:wrap;gap:var(--s-2) var(--s-4);font-size:var(--fs-sm);color:#B9C6E0;list-style:none;margin:0;padding:0}
+.hero__trust li{display:flex;align-items:center;gap:.5em}
+.hero__trust li::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--c-yellow)}
+
+/* contadores do hero */
+.counters{display:grid;grid-template-columns:repeat(2,1fr);gap:var(--s-4);margin-top:var(--s-6);
+  padding-top:var(--s-6);border-top:1px solid rgba(255,255,255,.14)}
+.counter__num{font:700 clamp(1.75rem,1.2rem + 2.4vw,2.75rem)/1 var(--f-title);color:var(--c-yellow)}
+.counter__label{font-size:var(--fs-sm);color:#B9C6E0;margin-top:.25em}
+
+@media (min-width:900px){
+  .hero__inner{grid-template-columns:minmax(0,1.18fr) minmax(0,.82fr);gap:var(--s-8)}
+  .counters{gap:var(--s-5) var(--s-6);margin-top:0;padding-top:0;border-top:0}
+  .hero__aside{align-self:center;padding-left:var(--s-6);border-left:1px solid rgba(255,255,255,.14)}
+}
+
+/* ==========================================================================
+   FAIXA DE LOGOS (prova social) — grade cinza, rolagem suave
+   ========================================================================== */
+.logos{background:var(--c-bg);padding-block:var(--s-6)}
+.logos__title{text-align:center;font:500 var(--fs-sm) var(--f-title);letter-spacing:.04em;
+  text-transform:uppercase;color:var(--c-text-soft);margin-bottom:var(--s-5)}
+.logos__track{display:flex;gap:var(--s-7);align-items:center;overflow-x:auto;scrollbar-width:none;
+  padding-bottom:var(--s-2);-webkit-mask:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.logos__track::-webkit-scrollbar{display:none}
+.logos__track img{height:38px;width:auto;flex:none;filter:grayscale(1);opacity:.62;
+  transition:filter var(--t-base),opacity var(--t-base)}
+.logos__track img:hover{filter:grayscale(0);opacity:1}
+
+/* ==========================================================================
+   MANIFESTO
+   ========================================================================== */
+.manifesto__banner{background:var(--c-yellow);color:var(--c-navy);border-radius:var(--r-md);
+  padding:var(--s-5) var(--s-6);font:700 var(--fs-lg)/1.35 var(--f-title);text-wrap:balance;margin-top:var(--s-6)}
+.dims{display:grid;gap:var(--s-4);grid-template-columns:repeat(2,1fr);margin-top:var(--s-6)}
+.dim{display:flex;gap:var(--s-3);align-items:flex-start}
+.dim__dot{width:14px;height:14px;border-radius:50%;margin-top:.35em;flex:none;background:var(--c-orange)}
+.dim:nth-child(2) .dim__dot{background:var(--c-yellow)}
+.dim:nth-child(3) .dim__dot{background:var(--svc-sipat-2)}
+.dim:nth-child(4) .dim__dot{background:var(--c-navy)}
+.dim b{font-family:var(--f-title)}
+@media (min-width:768px){.dims{grid-template-columns:repeat(4,1fr)}}
+
+/* ==========================================================================
+   SERVIÇOS — grade; SIPAT em destaque (maior)
+   ========================================================================== */
+.services{display:grid;gap:var(--s-4);grid-template-columns:1fr}
+.svc{position:relative;display:flex;flex-direction:column;color:inherit;text-decoration:none;
+  background:#fff;border-radius:var(--r-md);border-left:4px solid var(--svc-color,var(--c-orange));
+  box-shadow:var(--shadow-1);overflow:hidden;transition:transform var(--t-base) var(--ease),box-shadow var(--t-base) var(--ease)}
+.svc:hover{transform:translateY(-3px);box-shadow:var(--shadow-2)}
+.svc__body{padding:var(--s-5)}
+.svc__kicker{font:700 var(--fs-xs)/1 var(--f-title);letter-spacing:.06em;text-transform:uppercase;color:var(--svc-color,var(--c-orange-ink))}
+.svc__title{font:700 var(--fs-h3) var(--f-title);color:var(--c-navy);margin:.4em 0 .3em}
+.svc__text{color:var(--c-text-soft);margin:0}
+.svc__more{margin-top:var(--s-4);font:700 var(--fs-sm) var(--f-title);color:var(--c-orange-ink);display:inline-flex;align-items:center;gap:.4em}
+.svc:hover .svc__more{gap:.7em}
+.svc--sipat{--svc-color:var(--svc-sipat-2)}
+.svc--ginastica-laboral{--svc-color:var(--c-navy)}
+.svc--quick-massage{--svc-color:var(--c-orange)}
+.svc--team-building{--svc-color:var(--svc-tb-2)}
+.svc--ergonomia{--svc-color:var(--c-orange-ink)}
+.svc--teatro{--svc-color:var(--svc-teatro-2)}
+.svc--afo{--svc-color:var(--svc-afo-2)}
+.svc--palestras{--svc-color:var(--c-navy)}
+@media (min-width:640px){.services{grid-template-columns:repeat(2,1fr)}}
+@media (min-width:1024px){
+  .services{grid-template-columns:repeat(3,1fr)}
+  .svc--sipat{grid-column:span 2}
+  .svc--sipat .svc__title{font-size:var(--fs-h2)}
+}
+
+/* ==========================================================================
+   DIFERENCIAIS / POR QUE
+   ========================================================================== */
+.why{display:grid;gap:var(--s-5);grid-template-columns:1fr}
+.why__item h3{display:flex;align-items:baseline;gap:.5em;font-size:var(--fs-h3)}
+.why__item h3::before{content:"";width:10px;height:10px;background:var(--c-orange);border-radius:2px;transform:translateY(-2px);flex:none}
+.why__quote{margin-top:var(--s-6);border-left:4px solid var(--c-yellow);padding:var(--s-2) var(--s-5);
+  font:700 var(--fs-lg)/1.4 var(--f-title);color:var(--c-navy);max-width:48ch}
+@media (min-width:768px){.why{grid-template-columns:repeat(2,1fr);gap:var(--s-5) var(--s-7)}}
+
+/* ==========================================================================
+   COMO FUNCIONA (passos)
+   ========================================================================== */
+.steps{counter-reset:step;display:grid;gap:var(--s-4);grid-template-columns:1fr;margin-top:var(--s-6)}
+.step{position:relative;background:#fff;border-radius:var(--r-md);padding:var(--s-5);box-shadow:var(--shadow-1)}
+.step::before{counter-increment:step;content:counter(step);display:inline-flex;align-items:center;justify-content:center;
+  width:40px;height:40px;border-radius:var(--r-sm);background:var(--c-navy);color:var(--c-yellow);
+  font:700 1.25rem var(--f-title);margin-bottom:var(--s-3)}
+.step h3{font-size:var(--fs-lg);margin-bottom:.3em}
+.step p{color:var(--c-text-soft);margin:0}
+@media (min-width:768px){.steps{grid-template-columns:repeat(4,1fr)}}
+
+/* ==========================================================================
+   PAINEL DE NÚMEROS (faixa escura)
+   ========================================================================== */
+.numbers{display:grid;gap:var(--s-5);grid-template-columns:repeat(2,1fr);text-align:center}
+.numbers .counter__num{color:var(--c-yellow)}
+.numbers .counter__label{color:#C7D2E8}
+@media (min-width:768px){.numbers{grid-template-columns:repeat(4,1fr)}}
+
+/* ==========================================================================
+   FAQ (details nativo)
+   ========================================================================== */
+.faq{max-width:70ch;margin-top:var(--s-5)}
+.faq details{border-bottom:1px solid var(--c-line);padding:var(--s-3) 0}
+.faq summary{display:flex;justify-content:space-between;align-items:center;gap:var(--s-4);cursor:pointer;
+  list-style:none;font:700 var(--fs-lg) var(--f-title);color:var(--c-navy);padding:var(--s-2) 0}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font:700 1.5rem/1 var(--f-title);color:var(--c-orange-ink);flex:none;transition:transform var(--t-base) var(--ease)}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq details p{margin:.2em 0 var(--s-3);color:var(--c-text-soft)}
+
+/* ==========================================================================
+   CTA final
+   ========================================================================== */
+.cta-final{text-align:center}
+.cta-final h2{color:#fff;max-width:20ch;margin-inline:auto}
+.cta-final .btn{margin-top:var(--s-5)}
+
+/* ==========================================================================
+   GALERIA (fotos reais)
+   ========================================================================== */
+.gallery{display:grid;gap:var(--s-3);grid-template-columns:repeat(2,1fr);margin-top:var(--s-5)}
+.gallery figure{margin:0}
+.gallery figcaption{font-size:var(--fs-xs);color:var(--c-text-soft);margin-top:.5em}
+@media (min-width:768px){.gallery{grid-template-columns:repeat(3,1fr)}}
+
+/* ==========================================================================
+   RODAPÉ
+   ========================================================================== */
+.site-footer{background:var(--c-navy);color:#C7D2E8;padding-block:var(--s-8) var(--s-6)}
+.footer__grid{display:grid;gap:var(--s-6);grid-template-columns:1fr}
+.footer__brand .brand__name b{color:#fff}
+.footer__desc{margin-top:var(--s-4);max-width:42ch}
+.footer__col h4{font:700 var(--fs-sm) var(--f-title);letter-spacing:.06em;text-transform:uppercase;color:#fff;margin:0 0 var(--s-3)}
+.footer__col ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:.6em}
+.footer__col a{color:#C7D2E8;text-decoration:none}
+.footer__col a:hover{color:var(--c-yellow)}
+.footer__group{margin-top:var(--s-5);padding:var(--s-5);background:rgba(255,255,255,.05);border-radius:var(--r-md)}
+.footer__group p{font-size:var(--fs-sm);margin:0 0 var(--s-3)}
+.footer__group img{height:34px;width:auto}
+.footer__bottom{display:flex;flex-wrap:wrap;gap:var(--s-3) var(--s-5);align-items:center;justify-content:space-between;
+  margin-top:var(--s-7);padding-top:var(--s-5);border-top:1px solid rgba(255,255,255,.12);font-size:var(--fs-sm)}
+.footer__dev{display:inline-flex;align-items:center;gap:.5em;color:#C7D2E8;text-decoration:none}
+.footer__dev img{width:22px;height:22px;border-radius:50%}
+.footer__dev:hover{color:#fff}
+@media (min-width:768px){.footer__grid{grid-template-columns:2fr 1fr 1fr}}
+
+/* ==========================================================================
+   BOTÃO FLUTUANTE DE WHATSAPP
+   ========================================================================== */
+.wa-float{position:fixed;right:clamp(1rem,3vw,1.75rem);bottom:clamp(1rem,3vw,1.75rem);z-index:45;
+  display:inline-flex;align-items:center;gap:.6em;background:#1EB258;color:#fff;text-decoration:none;
+  padding:.8em 1.1em;border-radius:var(--r-pill);box-shadow:var(--shadow-2);font:700 var(--fs-sm) var(--f-title)}
+.wa-float svg{width:22px;height:22px;flex:none;fill:currentColor}
+.wa-float__text{display:none}
+.wa-float:hover{background:#17A14E}
+@media (min-width:480px){.wa-float__text{display:inline}}
+
+/* ==========================================================================
+   Utilitários pontuais
+   ========================================================================== */
+.u-center{text-align:center}
+.u-mt-6{margin-top:var(--s-6)}
+.visually-hidden{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+
+/* ==========================================================================
+   Motion do hero (abstrato de marca). Desligado em prefers-reduced-motion.
+   ========================================================================== */
+.hero__clover{transform-origin:center;animation:hero-drift 22s ease-in-out infinite alternate}
+.hero__line{stroke-dasharray:1;stroke-dashoffset:1;animation:hero-draw 1.6s var(--ease) .2s forwards}
+.hero__dots{animation:hero-fade 2s var(--ease) forwards;opacity:0}
+@keyframes hero-drift{from{transform:translate3d(0,0,0) rotate(0deg)}to{transform:translate3d(-18px,10px,0) rotate(4deg)}}
+@keyframes hero-draw{to{stroke-dashoffset:0}}
+@keyframes hero-fade{to{opacity:.5}}
