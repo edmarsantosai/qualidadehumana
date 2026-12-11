@@ -137,25 +137,11 @@
 
   <!-- HERO -->
   <section class="hero" aria-labelledby="hero-title">
-    <svg class="hero__bg" viewBox="0 0 1200 620" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
-      <defs><pattern id="hdots" width="36" height="36" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.5" fill="#20386A"/></pattern></defs>
-      <rect width="1200" height="620" fill="#0F2552"/>
-      <rect class="hero__dots" width="560" height="620" fill="url(#hdots)"/>
-      <g opacity="0.55" transform="translate(930 300)">
-        <g class="hero__clover">
-          <g class="hero__clover-lines" fill="none" stroke="#F26A10" stroke-width="10" opacity="0.34">
-            <path pathLength="1" d="M0,-150 a75,75 0 1 1 -1,0 Z M0,-150 L0,150 M-150,0 L150,0"/>
-            <path pathLength="1" d="M0,150 a75,75 0 1 0 1,0 Z"/>
-            <path pathLength="1" d="M-150,0 a75,75 0 1 1 0,-1 Z"/>
-            <path pathLength="1" d="M150,0 a75,75 0 1 0 0,1 Z"/>
-          </g>
-        </g>
-      </g>
-      <g stroke="#FFD11A" stroke-width="2.5" opacity="0.32" fill="none">
-        <path class="hero__line" pathLength="1" d="M760,600 L1010,250"/>
-        <path class="hero__line" pathLength="1" d="M840,620 L1080,290" opacity="0.6"/>
-      </g>
-    </svg>
+    <picture class="hero__bg">
+      <source type="image/avif" srcset="/assets/img/marca/hero-home.avif">
+      <source type="image/webp" srcset="/assets/img/marca/hero-home.webp">
+      <img src="/assets/img/marca/hero-home-1600.jpg" width="1920" height="1080" alt="" aria-hidden="true" fetchpriority="high" decoding="async">
+    </picture>
     <div class="hero__inner">
       <div class="hero__content">
         <p class="eyebrow" style="color:var(--c-yellow)">Humanização do Mundo do Trabalho</p>
@@ -171,15 +157,13 @@
           <li>O maior convênio de bem-estar corporativo do país</li>
         </ul>
       </div>
-      <aside class="hero__aside" aria-label="Números da HUMANA">
-        <dl class="counters">
-          <div><dd class="counter__num" data-count="20">20</dd><dt class="counter__label">anos de experiência</dt></div>
-          <div><dd class="counter__num" data-count="+1.000">+1.000</dd><dt class="counter__label">palestras realizadas</dt></div>
-          <div><dd class="counter__num" data-count="2.000">2.000</dd><dt class="counter__label">clientes atendidos</dt></div>
-          <div><dd class="counter__num" data-count="+40">+40</dd><dt class="counter__label">temas de palestras</dt></div>
-        </dl>
-      </aside>
     </div>
+    <dl class="counters hero__stats" aria-label="Números da HUMANA">
+      <div><dd class="counter__num" data-count="20">20</dd><dt class="counter__label">anos de experiência</dt></div>
+      <div><dd class="counter__num" data-count="+1.000">+1.000</dd><dt class="counter__label">palestras realizadas</dt></div>
+      <div><dd class="counter__num" data-count="2.000">2.000</dd><dt class="counter__label">clientes atendidos</dt></div>
+      <div><dd class="counter__num" data-count="+40">+40</dd><dt class="counter__label">temas de palestras</dt></div>
+    </dl>
   </section>
 
   <!-- FAIXA DE LOGOS -->
