@@ -3,17 +3,21 @@
    Camadas: layout › componentes › utilitários. Nomeação BEM leve.
    ========================================================================== */
 
+/* Laranja de TEXTO sobre fundo claro (contraste AA ≥4,5:1 no branco e no #EEF1F3).
+   O --c-orange-ink segue para FUNDO de botão com texto branco. */
+:root{--c-accent-ink:#A84400}
+
 /* ---- Skip link (acessibilidade) ---- */
 .skip{position:absolute;left:var(--s-3);top:-100px;z-index:100;background:var(--c-navy);color:#fff;
   padding:.6em 1em;border-radius:var(--r-sm);transition:top var(--t-fast) var(--ease)}
 .skip:focus{top:var(--s-3)}
 
 img{max-width:100%;height:auto}
-a{color:var(--c-orange-ink)}
+a{color:var(--c-accent-ink)}
 .section__head{max-width:62ch}
 .lead{font-size:var(--fs-lg);color:var(--c-text-soft)}
 .eyebrow{display:inline-flex;align-items:center;gap:.5em;font:700 var(--fs-xs)/1 var(--f-title);
-  letter-spacing:.08em;text-transform:uppercase;color:var(--c-orange-ink);margin-bottom:var(--s-3)}
+  letter-spacing:.08em;text-transform:uppercase;color:var(--c-accent-ink);margin-bottom:var(--s-3)}
 .eyebrow::before{content:"";width:22px;height:2px;background:var(--c-orange)}
 
 /* ==========================================================================
@@ -127,15 +131,17 @@ a{color:var(--c-orange-ink)}
   background:#fff;border-radius:var(--r-md);border-left:4px solid var(--svc-color,var(--c-orange));
   box-shadow:var(--shadow-1);overflow:hidden;transition:transform var(--t-base) var(--ease),box-shadow var(--t-base) var(--ease)}
 .svc:hover{transform:translateY(-3px);box-shadow:var(--shadow-2)}
-.svc__media{position:relative;aspect-ratio:16/9;overflow:hidden;background:var(--c-line)}
-.svc__media img{width:100%;height:100%;object-fit:cover;display:block;transition:transform var(--t-base) var(--ease)}
-.svc:hover .svc__media img{transform:scale(1.04)}
-.svc__media::after{content:"";position:absolute;inset:0;background:var(--svc-color,var(--c-orange));opacity:.24;mix-blend-mode:multiply}
+.svc__media{position:relative;aspect-ratio:16/9;overflow:hidden;background:var(--c-line);margin:var(--s-3) var(--s-3) 0;border-radius:var(--r-sm)}
+.svc__media img{width:100%;height:100%;object-fit:cover;display:block;transition:transform 520ms var(--ease)}
+.svc:hover .svc__media img{transform:scale(1.06)}
+/* overlay da cor do serviço: mais forte embaixo para unificar e dar profundidade (acervo real tem qualidade variável) */
+.svc__media::after{content:"";position:absolute;inset:0;border-radius:inherit;mix-blend-mode:multiply;
+  background:linear-gradient(180deg,color-mix(in srgb,var(--svc-color,var(--c-orange)) 24%,transparent),color-mix(in srgb,var(--svc-color,var(--c-orange)) 54%,transparent))}
 .svc__body{padding:var(--s-5)}
 .svc__kicker{font:700 var(--fs-xs)/1 var(--f-title);letter-spacing:.06em;text-transform:uppercase;color:var(--svc-color,var(--c-orange-ink))}
 .svc__title{font:700 var(--fs-h3) var(--f-title);color:var(--c-navy);margin:.4em 0 .3em}
 .svc__text{color:var(--c-text-soft);margin:0}
-.svc__more{margin-top:var(--s-4);font:700 var(--fs-sm) var(--f-title);color:var(--c-orange-ink);display:inline-flex;align-items:center;gap:.4em}
+.svc__more{margin-top:var(--s-4);font:700 var(--fs-sm) var(--f-title);color:var(--c-accent-ink);display:inline-flex;align-items:center;gap:.4em}
 .svc:hover .svc__more{gap:.7em}
 .svc--sipat{--svc-color:var(--svc-sipat-2)}
 .svc--ginastica-laboral{--svc-color:var(--c-navy)}
@@ -216,7 +222,7 @@ a{color:var(--c-orange-ink)}
 .footer__grid{display:grid;gap:var(--s-6);grid-template-columns:1fr}
 .footer__brand .brand__name b{color:#fff}
 .footer__desc{margin-top:var(--s-4);max-width:42ch}
-.footer__col h4{font:700 var(--fs-sm) var(--f-title);letter-spacing:.06em;text-transform:uppercase;color:#fff;margin:0 0 var(--s-3)}
+.footer__col h3{font:700 var(--fs-sm) var(--f-title);letter-spacing:.06em;text-transform:uppercase;color:#fff;margin:0 0 var(--s-3)}
 .footer__col ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:.6em}
 .footer__col a{color:#C7D2E8;text-decoration:none}
 .footer__col a:hover{color:var(--c-yellow)}
