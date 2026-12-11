@@ -12,6 +12,8 @@
 - [ ] **A.F.O:** publicar com a base legal confirmada?
 - [ ] Nº de clientes: Home dizia "centenas"; página do Jackson diz "~2.000". Padronizado em "+1.000 palestras e cerca de 2.000 clientes" — confirmar.
 
+- [ ] **WhatsApp 0800:** todos os CTAs apontam para `wa.me/5508006055544` (conforme o PDF). Um 0800 normalmente NÃO é habilitado no WhatsApp (o WhatsApp exige um número móvel). Confirmar o número de WhatsApp real da HUMANA; o 0800 segue para ligação (`tel:`).
+
 ## Resolvidos
 - [x] E-mail: humana@qualidadehumana.com.
 - [x] Posicionamento: nacional (sobrepõe o SEO local SP/ABC do PDF).
